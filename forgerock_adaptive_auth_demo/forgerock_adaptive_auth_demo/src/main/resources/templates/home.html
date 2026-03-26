@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .welcome-message {
+            color: #666;
+            line-height: 1.6;
+        }
+        .logout-button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .logout-button:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏦 Welcome to Banking App</h1>
+
+    <div class="welcome-message">
+        <p>You have successfully authenticated with OpenAM!</p>
+        <p>Your session has been created and you can now access secure resources.</p>
+
+        <h2>Next Steps:</h2>
+        <ul>
+            <li>Access your account information</li>
+            <li>View transaction history</li>
+            <li>Manage your settings</li>
+        </ul>
+    </div>
+
+    <form action="/logout" method="post">
+        <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
+        <button type="submit" class="logout-button">Logout</button>
+    </form>
+</div>
+
+</body>
+</html>
+

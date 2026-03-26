@@ -1,0 +1,26 @@
+server:
+  port: 9090
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.web: DEBUG
+
+spring:
+  application:
+    name: forgerock_adaptive_auth_demo
+  security:
+    oauth2:
+      client:
+        registration:
+          openam:
+            client-id: AdaptiveAuthSpringAppDemo
+            client-secret: Oracle123
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          openam:
+            issuer-uri: http://openam73oel79.homeblr2.com:8181/AM73/oauth2/customer
+

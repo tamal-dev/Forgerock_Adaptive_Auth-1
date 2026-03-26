@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .left-pane {
+            flex: 1;
+            background-image: url('/images/login-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .right-pane {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f4f7f6 0%, #e0e6ed 100%);
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            z-index: 10;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .login-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+        }
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+        }
+        .login-info {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="left-pane"></div>
+<div class="right-pane">
+    <div class="login-container">
+        <h2>🏦 Custom Banking Login</h2>
+        <p style="color: #666; margin-bottom: 30px;">Secure authentication with OpenAM</p>
+        <a href="/oauth2/authorization/openam" class="login-button">
+            🔐 Login with OpenAM
+        </a>
+        <div class="login-info">
+            <p>This button triggers OIDC flow</p>
+            <p>You will be redirected to OpenAM for authentication</p>
+        </div>
+    </div>
+</div>
+
+<footer style="width:100%;background:#2d3e50;color:#fff;padding:12px 0;position:fixed;bottom:0;left:0;display:flex;justify-content:space-between;align-items:center;font-size:1rem;z-index:100;">
+    <div style="margin-left:24px;">
+        &copy; 2025 Homeblr2 All Rights Reserved
+    </div>
+    <div style="margin-right:24px;">
+        <a href="#" style="color:#fff;text-decoration:none;margin-left:18px;">About Us</a>
+        <a href="#" style="color:#fff;text-decoration:none;margin-left:18px;">Services</a>
+        <a href="#" style="color:#fff;text-decoration:none;margin-left:18px;">Privacy</a>
+    </div>
+</footer>
+
+</body>
+</html>
