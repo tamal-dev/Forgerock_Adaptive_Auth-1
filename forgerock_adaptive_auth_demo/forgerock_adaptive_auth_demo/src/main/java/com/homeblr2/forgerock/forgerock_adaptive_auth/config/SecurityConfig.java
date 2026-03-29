@@ -33,48 +33,40 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http,
-                                   ClientRegistrationRepository clientRegistrationRepository,
-                                   OAuth2AuthorizedClientRepository authorizedClientRepository) throws Exception {
+                                    ClientRegistrationRepository clientRegistrationRepository,
+                                    OAuth2AuthorizedClientRepository authorizedClientRepository) throws Exception {
 
         http
-            // Configure CSRF with CookieCsrfTokenRepository (compatible with OAuth2)
-            .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                .ignoringRequestMatchers("/login/oauth2/**", "/logout")
-            )
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/error", "/css/**", "/images/**", "/js/**").permitAll()
-                .requestMatchers("/login/oauth2/**").permitAll()
-                .anyRequest().authenticated()
-            )
-            .oauth2Login(oauth -> oauth
-                .loginPage("/login")
-                .defaultSuccessUrl("/", true)
-                .authorizationEndpoint(authEndpoint -> authEndpoint
-                    .authorizationRequestResolver(authorizationRequestResolver(clientRegistrationRepository))
+                // Configure CSRF with CookieCsrfTokenRepository (compatible with OAuth2)
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .ignoringRequestMatchers("/login/oauth2/**", "/logout")
                 )
-                .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessHandler(new OidcLogoutSuccessHandler(clientRegistrationRepository, authorizedClientRepository))
-                .invalidateHttpSession(true)
-                .clearAuthentication(true)
-                .deleteCookies("JSESSIONID")
-                .permitAll()
-            )
-            .exceptionHandling(exception -> exception
-                .accessDeniedPage("/error")
-            );
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/login", "/error", "/css/**", "/images/**", "/js/**").permitAll()
+                        .requestMatchers("/login/oauth2/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .oauth2Login(oauth -> oauth
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/", true)
+                        .authorizationEndpoint(authEndpoint -> authEndpoint
+                                .authorizationRequestResolver(authorizationRequestResolver(clientRegistrationRepository))
+                        )
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessHandler(new OidcLogoutSuccessHandler(clientRegistrationRepository, authorizedClientRepository))
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
+                )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/error")
+                );
 
         return http.build();
     }
 }
-
-
-
-
-
-
-
-

@@ -1,12 +1,6 @@
 server:
   port: 9090
 
-logging:
-  level:
-    org.springframework.security: DEBUG
-    org.springframework.security.oauth2: DEBUG
-    org.springframework.web: DEBUG
-
 spring:
   application:
     name: forgerock_adaptive_auth_demo

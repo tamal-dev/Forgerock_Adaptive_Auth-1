@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html>
 <head>
     <title>Home</title>
     <style>
@@ -26,14 +26,13 @@
             line-height: 1.6;
         }
         .logout-button {
+            display: inline-block;
             padding: 10px 20px;
             background: #667eea;
             color: white;
-            border: none;
+            text-decoration: none;
             border-radius: 4px;
             margin-top: 20px;
-            cursor: pointer;
-            font-size: 16px;
         }
         .logout-button:hover {
             background: #764ba2;
@@ -58,7 +57,6 @@
     </div>
 
     <form action="/logout" method="post">
-        <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
         <button type="submit" class="logout-button">Logout</button>
     </form>
 </div>
